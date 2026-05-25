@@ -1,0 +1,1325 @@
+/* Breaking Bad Style - Aminy i Aminokwasy */
+/* Reset i podstawowe style */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Optymalizacja wydajności */
+*,
+*::before,
+*::after {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+/* Tło z dymem */
+.smoke-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 30%, rgba(0, 255, 136, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(255, 230, 0, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    z-index: -2;
+    animation: smokeMove 25s ease-in-out infinite;
+}
+
+@keyframes smokeMove {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+/* Canvas dla cząsteczek */
+#moleculeCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+    color: #00ff88;
+    text-align: center;
+    padding: 4rem 2rem;
+    box-shadow: 0 4px 30px rgba(0, 255, 136, 0.3);
+    position: relative;
+    border-bottom: 3px solid #00ff88;
+    animation: headerGlow 3s ease-in-out infinite;
+}
+
+@keyframes headerGlow {
+    0%, 100% {
+        box-shadow: 0 4px 30px rgba(0, 255, 136, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 50px rgba(0, 255, 136, 0.6), 0 0 100px rgba(0, 255, 136, 0.2);
+    }
+}
+
+.chemical-symbol {
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    width: 60px;
+    height: 60px;
+    background: #00ff88;
+    color: #0a0a0a;
+    font-size: 2.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+    animation: symbolPulse 2s ease-in-out infinite;
+}
+
+@keyframes symbolPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(0, 255, 136, 1);
+    }
+}
+
+.title-main {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.8), 0 0 40px rgba(0, 255, 136, 0.4);
+    margin: 1rem 0;
+    animation: titleFlicker 4s ease-in-out infinite;
+}
+
+@keyframes titleFlicker {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.8), 0 0 40px rgba(0, 255, 136, 0.4);
+    }
+    50% {
+        opacity: 0.95;
+        text-shadow: 0 0 30px rgba(0, 255, 136, 1), 0 0 60px rgba(0, 255, 136, 0.6);
+    }
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: #ffe600;
+    letter-spacing: 3px;
+    margin-top: 1rem;
+    text-shadow: 0 0 10px rgba(255, 230, 0, 0.6);
+}
+
+.periodic-decoration {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.element {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00ff88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00ff88;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    animation: elementFloat 3s ease-in-out infinite;
+}
+
+.element:nth-child(1) { animation-delay: 0s; }
+.element:nth-child(2) { animation-delay: 0.2s; }
+.element:nth-child(3) { animation-delay: 0.4s; }
+.element:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes elementFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.element.highlight {
+    background: #00ff88;
+    color: #0a0a0a;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+}
+
+.element:hover {
+    transform: scale(1.2) rotate(5deg);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 1);
+}
+
+/* Główna zawartość */
+.content {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    position: relative;
+}
+
+/* Sekcje */
+.section {
+    margin: 3rem 0;
+    padding: 3rem;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.95) 100%);
+    border: 2px solid #00ff88;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2);
+    animation: sectionAppear 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+.section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+    animation: sectionGlow 12s linear infinite;
+    pointer-events: none;
+    will-change: transform;
+}
+
+@keyframes sectionGlow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section:hover {
+    border-color: #ffe600;
+    box-shadow: 0 8px 40px rgba(255, 230, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.flask-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: flaskBounce 2s ease-in-out infinite;
+}
+
+@keyframes flaskBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: #00ff88;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    margin-bottom: 1rem;
+}
+
+.chemical-line {
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #00ff88 20%, #ffe600 50%, #00ff88 80%, transparent 100%);
+    margin: 1rem auto;
+    max-width: 600px;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    animation: lineGlow 2s ease-in-out infinite;
+}
+
+@keyframes lineGlow {
+    0%, 100% {
+        opacity: 0.8;
+        box-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(0, 255, 136, 1);
+    }
+}
+
+/* Tekst */
+.text-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.paragraph {
+    margin-bottom: 1.5rem;
+    color: #e0e0e0;
+}
+
+/* Definicje i boxy */
+.definition-box {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+    border: 2px solid #00ff88;
+    border-left: 6px solid #00ff88;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 255, 136, 0.2);
+}
+
+.definition-box h3 {
+    color: #ffe600;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(255, 230, 0, 0.6);
+}
+
+.highlight-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin: 1rem 0;
+}
+
+.formula {
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
+}
+
+/* Molekuły */
+.molecule-showcase {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.molecule-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 255, 136, 0.3);
+    transition: all 0.4s ease;
+}
+
+.molecule-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 50px rgba(0, 255, 136, 0.5);
+}
+
+.molecule-card h4 {
+    color: #ffe600;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.molecule-svg {
+    width: 240px;
+    height: 240px;
+    filter: drop-shadow(0 4px 15px rgba(0, 255, 136, 0.3));
+}
+
+.atom {
+    transition: all 0.3s ease;
+}
+
+.atom:hover {
+    filter: brightness(1.3);
+}
+
+.atom.nitrogen {
+    filter: drop-shadow(0 0 15px #4a90e2);
+}
+
+.atom.hydrogen {
+    filter: drop-shadow(0 0 8px #e8e8e8);
+}
+
+.bond {
+    stroke-linecap: round;
+    transition: all 0.3s ease;
+}
+
+.bond:hover {
+    stroke-width: 6;
+}
+
+.electron {
+    animation: electronGlow 2s ease-in-out infinite;
+}
+
+@keyframes electronGlow {
+    0%, 100% {
+        opacity: 1;
+        r: 5;
+        filter: drop-shadow(0 0 5px #00ff88);
+    }
+    50% {
+        opacity: 0.7;
+        r: 6;
+        filter: drop-shadow(0 0 10px #00ff88);
+    }
+}
+
+.caption {
+    color: #00ff88;
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+/* Info box */
+.info-box {
+    background: linear-gradient(135deg, rgba(255, 230, 0, 0.1) 0%, rgba(255, 230, 0, 0.05) 100%);
+    border: 2px solid #ffe600;
+    border-left: 6px solid #ffe600;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 10px;
+}
+
+.info-box h3 {
+    color: #ffe600;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.chem-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.chem-list li {
+    padding: 0.8rem 0;
+    padding-left: 2rem;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.chem-list li::before {
+    content: '⚛️';
+    position: absolute;
+    left: 0;
+    animation: iconSpin 4s linear infinite;
+}
+
+@keyframes iconSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Rzędowość amin */
+.order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.order-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.order-card.primary {
+    border-color: #9b59b6;
+}
+
+.order-card.secondary {
+    border-color: #e67e22;
+}
+
+.order-card.tertiary {
+    border-color: #27ae60;
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: cardGlow 6s linear infinite;
+}
+
+@keyframes cardGlow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.order-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 255, 136, 0.4);
+}
+
+.order-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    background: #00ff88;
+    color: #0a0a0a;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.order-card h3 {
+    color: #ffe600;
+    font-size: 1.6rem;
+    margin: 1rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.formula-display {
+    font-size: 2rem;
+    font-family: 'Courier New', monospace;
+    color: #00ff88;
+    margin: 1.5rem 0;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    position: relative;
+    z-index: 1;
+}
+
+.description {
+    color: #e0e0e0;
+    margin: 1rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.example-molecule {
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.small-molecule {
+    width: 150px;
+    height: 100px;
+}
+
+.examples {
+    margin-top: 1rem;
+    color: #00ff88;
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Nazewnictwo */
+.naming-box {
+    margin: 2rem 0;
+}
+
+.naming-box h3 {
+    color: #ffe600;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.naming-examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.naming-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.naming-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+    border-color: #ffe600;
+}
+
+.naming-card.aromatic {
+    border-color: #9b59b6;
+}
+
+.compound-name {
+    color: #ffe600;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.compound-formula {
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+
+.compound-structure {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    color: #e0e0e0;
+}
+
+.highlight-part {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.highlight-amine {
+    color: #ffe600;
+    font-weight: bold;
+}
+
+.note {
+    font-size: 0.9rem;
+    color: #9b59b6;
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+.aromatic-info {
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.1) 0%, rgba(155, 89, 182, 0.05) 100%);
+    border-color: #9b59b6;
+}
+
+.note-text {
+    color: #e0e0e0;
+    margin-top: 1rem;
+}
+
+/* Właściwości */
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.property-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 15px;
+    padding: 2rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    will-change: transform;
+}
+
+.property-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4);
+    border-color: #ffe600;
+}
+
+.property-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.property-card h3 {
+    color: #ffe600;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.property-list {
+    list-style: none;
+    padding: 0;
+}
+
+.property-list li {
+    padding: 0.8rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.property-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* Reakcja interaktywna */
+.reaction-box {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(26, 26, 26, 0.8) 100%);
+    border: 3px solid #ffe600;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 3rem 0;
+    box-shadow: 0 8px 40px rgba(255, 230, 0, 0.3);
+}
+
+.reaction-box h3 {
+    color: #ffe600;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.reaction-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.reactants, .products {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.reactant, .product {
+    text-align: center;
+}
+
+.molecule-label {
+    color: #00ff88;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.molecule-icon {
+    font-size: 2rem;
+    font-family: 'Courier New', monospace;
+    padding: 1.5rem 2rem;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.molecule-icon.amine {
+    background: rgba(0, 255, 136, 0.2);
+    border: 2px solid #00ff88;
+    color: #00ff88;
+}
+
+.molecule-icon.acid {
+    background: rgba(255, 100, 100, 0.2);
+    border: 2px solid #ff6464;
+    color: #ff6464;
+}
+
+.molecule-icon.salt {
+    background: rgba(255, 230, 0, 0.2);
+    border: 2px solid #ffe600;
+    color: #ffe600;
+}
+
+.plus {
+    font-size: 2.5rem;
+    color: #ffe600;
+    font-weight: bold;
+}
+
+.arrow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.react-btn {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #0a0a0a;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+}
+
+.react-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(0, 255, 136, 0.6);
+}
+
+.react-btn:active {
+    transform: scale(0.95);
+}
+
+.product.hidden {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.product.show {
+    animation: productAppear 0.8s ease-out forwards;
+}
+
+@keyframes productAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Zastosowania */
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.app-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.app-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.2) 0%, transparent 70%);
+    animation: appGlow 8s linear infinite;
+}
+
+@keyframes appGlow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.app-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(0, 255, 136, 0.5);
+}
+
+.app-card.pharma { border-color: #e74c3c; }
+.app-card.dye { border-color: #9b59b6; }
+.app-card.polymer { border-color: #3498db; }
+.app-card.bio { border-color: #2ecc71; }
+
+.app-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.app-card h4 {
+    color: #ffe600;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.app-card p {
+    color: #e0e0e0;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.examples-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid #00ff88;
+}
+
+/* Quiz */
+.quiz-section {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+    border: 3px solid #ffe600;
+}
+
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quiz-score {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: rgba(0, 255, 136, 0.1);
+    border-radius: 10px;
+    font-size: 1.2rem;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.quiz-question {
+    font-size: 1.4rem;
+    color: #ffe600;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 230, 0, 0.1);
+    border-left: 4px solid #ffe600;
+    border-radius: 5px;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.quiz-option {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    padding: 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #e0e0e0;
+    font-size: 1.1rem;
+}
+
+.quiz-option:hover {
+    background: rgba(0, 255, 136, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+}
+
+.quiz-option.correct {
+    background: rgba(0, 255, 136, 0.3);
+    border-color: #00ff88;
+    animation: correctPulse 0.5s ease-out;
+}
+
+@keyframes correctPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.quiz-option.wrong {
+    background: rgba(255, 100, 100, 0.3);
+    border-color: #ff6464;
+    animation: wrongShake 0.5s ease-out;
+}
+
+@keyframes wrongShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.quiz-btn {
+    background: linear-gradient(135deg, #ffe600 0%, #ffcc00 100%);
+    color: #0a0a0a;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(255, 230, 0, 0.4);
+    display: block;
+    margin: 2rem auto;
+}
+
+.quiz-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(255, 230, 0, 0.6);
+}
+
+.quiz-result {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.quiz-result.excellent {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 2px solid #00ff88;
+}
+
+.quiz-result.good {
+    background: rgba(255, 230, 0, 0.2);
+    color: #ffe600;
+    border: 2px solid #ffe600;
+}
+
+.quiz-result.poor {
+    background: rgba(255, 100, 100, 0.2);
+    color: #ff6464;
+    border: 2px solid #ff6464;
+}
+
+/* Struktura drzewa */
+.tree-structure {
+    margin: 2rem 0;
+}
+
+.tree-node {
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid #00ff88;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin: 1rem;
+    text-align: center;
+    font-weight: bold;
+    color: #00ff88;
+    transition: all 0.3s ease;
+}
+
+.tree-node.main {
+    background: rgba(255, 230, 0, 0.1);
+    border-color: #ffe600;
+    color: #ffe600;
+    font-size: 1.2rem;
+}
+
+.tree-node:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+}
+
+.tree-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.diagram-box {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+.diagram-box h3 {
+    color: #ffe600;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.6rem;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+    color: #e0e0e0;
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+    border-top: 3px solid #00ff88;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+}
+
+.footer-left, .footer-right {
+    text-align: center;
+}
+
+.author {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00ff88;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+}
+
+.project-info, .tech-info, .subject, .class-info {
+    margin: 0.5rem 0;
+    color: #e0e0e0;
+}
+
+.year {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffe600;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(255, 230, 0, 0.6);
+}
+
+.sources {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    text-align: center;
+}
+
+.sources h3 {
+    color: #00ff88;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sources ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sources li {
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    background: rgba(0, 255, 136, 0.1);
+    border-radius: 5px;
+    color: #e0e0e0;
+}
+
+/* Pływające molekuły */
+.floating-molecules {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-molecule {
+    position: absolute;
+    font-size: 1.5rem;
+    color: rgba(0, 255, 136, 0.3);
+    animation: moleculeFloat 25s infinite linear;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+@keyframes moleculeFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .title-main {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+
+    .chemical-symbol {
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+        left: 20px;
+    }
+
+    .section {
+        padding: 2rem 1.5rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .order-grid, .properties-grid, .applications-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .naming-examples {
+        grid-template-columns: 1fr;
+    }
+
+    .reactants, .products {
+        flex-direction: column;
+    }
+
+    .plus {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .title-main {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .periodic-decoration {
+        gap: 0.5rem;
+    }
+
+    .element {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
